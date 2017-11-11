@@ -23,6 +23,52 @@ http POST localhost:8080/definition/raw/folder/object2.json definition="Hello th
 http GET localhost:8080/definition
 http GET localhost:8080/definition/folder
 ```
+결과
+```json
+{
+    "_embedded": {
+        "definitions": [
+            {
+                "_links": {
+                    "self": {
+                        "href": "http://localhost:8080/definition/folder/folder2"
+                    }
+                }, 
+                "directory": true, 
+                "name": "folder2", 
+                "path": "folder/folder2"
+            }, 
+            {
+                "_links": {
+                    "raw": {
+                        "href": "http://localhost:8080/definition/raw/folder/object1.json"
+                    }, 
+                    "self": {
+                        "href": "http://localhost:8080/definition/folder/object1.json"
+                    }
+                }, 
+                "directory": false, 
+                "name": "object1.json", 
+                "path": "folder/object1.json"
+            }, 
+            {
+                "_links": {
+                    "raw": {
+                        "href": "http://localhost:8080/definition/raw/folder/object2.json"
+                    }, 
+                    "self": {
+                        "href": "http://localhost:8080/definition/folder/object2.json"
+                    }
+                }, 
+                "directory": false, 
+                "name": "object2.json", 
+                "path": "folder/object2.json"
+            }
+        ]
+    }
+}
+```
+
 
 - 파일명의 변경
 ```
