@@ -14,8 +14,8 @@ http PUT localhost:8080/definition/folder/folder2
 
 - 정의의 저장: (raw 가 꼭 들어가야 한다)
 ```bash
-http POST localhost:8080/definition/raw/folder/object1.json definition="Hello!"
-http POST localhost:8080/definition/raw/folder/object2.json definition="Hello! this is object 2"
+http POST localhost:8080/definition/raw/folder/object1.json definition="Hello"
+http POST localhost:8080/definition/raw/folder/object2.json definition="Hello this is object 2"
 ```
 
 - 파일의 리스팅 
