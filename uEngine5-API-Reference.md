@@ -427,3 +427,66 @@ http DELETE localhost:8080/definition/folder/object2.json
     }
 }
 ```
+
+* 디플로이 결과:
+```json
+{
+    "_links": {
+        "instantiation": {
+            "href": "http://localhost:8080/definition/instance/process.json"
+        }, 
+        "raw": {
+            "href": "http://localhost:8080/definition/raw/process.json"
+        }, 
+        "self": {
+            "href": "http://localhost:8080/definition/process.json"
+        }
+    }, 
+    "directory": false, 
+    "name": "process.json", 
+    "path": "process.json"
+}
+```
+
+* instantiation 링크를 따라 가본다:
+```
+http POST localhost:8080/definition/instance/process.json
+```
+* 결과
+```
+{
+    "_links": {
+        "definition": {
+            "href": "http://localhost:8080/definition/process.json"
+        }, 
+        "role-mapping": {
+            "href": "http://localhost:8080/instance/3451/role-mapping/{roleName}", 
+            "templated": true
+        }, 
+        "self": {
+            "href": "http://localhost:8080/instance/3451"
+        }, 
+        "stop": {
+            "href": "http://localhost:8080/instance/3451/stop"
+        }, 
+        "suspend": {
+            "href": "http://localhost:8080/instance/3451/stop"
+        }, 
+        "variables": {
+            "href": "http://localhost:8080/instance/3451/variables"
+        }
+    }, 
+    "name": "Volatile_0"
+}
+```
+
+* 변수값 링크를 따라가본다:
+```
+http localhost:8080/instance/3451/variables
+```
+* 결과
+```
+  변수 값들이 리스팅 된다.
+```
+
+* 이렇듯 HATEOAS 에서는 stop, suspend 등 액션을 취할 수 있는 링크를 POST 로 전송하여 액션을 취할 수 있다.
