@@ -12,6 +12,11 @@ http PUT localhost:8080/definition/folder
 http PUT localhost:8080/definition/folder/folder2
 ```
 
+- 정의의 인출: (raw 가 꼭 들어가야 한다)
+```bash
+http GET localhost:8080/definition/raw/folder/object1.json
+```
+
 - 정의의 저장: (raw 가 꼭 들어가야 한다)
 ```bash
 http POST localhost:8080/definition/raw/folder/object1.json definition="Hello"
