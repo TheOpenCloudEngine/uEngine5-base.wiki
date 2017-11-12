@@ -82,6 +82,8 @@ http GET localhost:8080/definition/folder
 ```
 </details>
 
+
+
 - 파일명의 변경
 ```
 http PATCH localhost:8080/definition/folder/object1.json path="folder/object_one.json"
@@ -108,7 +110,10 @@ http DELETE localhost:8080/definition/folder/object2.json
 
 다음을 body 로 하여, localhost:8080/definition/raw/process.json 으로 POST 한다
 
-<details>
+<details> 
+  <summary>프로세스 정의 JSON </summary>
+   
+
 ```json
 
 {
@@ -436,6 +441,7 @@ http DELETE localhost:8080/definition/folder/object2.json
 }
 ```
 </details>
+
 
 * 디플로이 결과:
 ```json
