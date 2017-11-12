@@ -29,12 +29,11 @@ http GET localhost:8080/definition/raw/folder/object1.json
 http GET localhost:8080/definition
 http GET localhost:8080/definition/folder
 ```
-결과
+
 
 <details> 
-  <summary>Q1: What is the best Language in the World? </summary>
-   A1: JavaScript 
-</details>
+  <summary>결과 </summary>
+   
 
 
 ```json
@@ -81,7 +80,7 @@ http GET localhost:8080/definition/folder
     }
 }
 ```
-
+</details>
 
 - 파일명의 변경
 ```
@@ -109,6 +108,7 @@ http DELETE localhost:8080/definition/folder/object2.json
 
 다음을 body 로 하여, localhost:8080/definition/raw/process.json 으로 POST 한다
 
+<details>
 ```json
 
 {
@@ -435,6 +435,7 @@ http DELETE localhost:8080/definition/folder/object2.json
     }
 }
 ```
+</details>
 
 * 디플로이 결과:
 ```json
