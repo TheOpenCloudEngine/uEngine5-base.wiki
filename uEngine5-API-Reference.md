@@ -30,6 +30,13 @@ http GET localhost:8080/definition
 http GET localhost:8080/definition/folder
 ```
 결과
+
+<details> 
+  <summary>Q1: What is the best Language in the World? </summary>
+   A1: JavaScript 
+</details>
+
+
 ```json
 {
     "_embedded": {
