@@ -10,6 +10,7 @@
 ```bash
 http PUT localhost:8080/definition/folder
 http POST localhost:8080/definition/folder/folder2
+http POST localhost:8080/definition name="new folder" directory=true
 ```
 
 - 정의의 저장: (raw 가 꼭 들어가야 한다)
