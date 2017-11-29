@@ -108,7 +108,12 @@ http DELETE localhost:8080/definition/folder/object2.json
 
 - 프로세스 정의 디플로이
 
-다음을 body 로 하여, localhost:8080/definition/raw/process.json 으로 POST 한다
+다음을 body 로 하여, localhost:8080/definition/raw/process.json 으로 POST 한다:
+
+```
+vi process.json
+http localhost:8080/definition/raw/process.json < process.json
+```
 
 <details> 
   <summary>프로세스 정의 JSON </summary>
