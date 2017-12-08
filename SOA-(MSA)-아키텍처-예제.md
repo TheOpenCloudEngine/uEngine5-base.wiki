@@ -1,0 +1,451 @@
+# 서비스 시나리오
+- BPM 을 통한 보험 처리 프로세스
+![](https://user-images.githubusercontent.com/487999/33751586-38e318be-dc1f-11e7-9d75-bd0acb92bbc7.png)
+
+<details> 
+  <summary>프로세스 정의 JSON </summary>
+
+```json
+{
+    "definition": {
+        "_type": "org.uengine.kernel.ProcessDefinition", 
+        "adhoc": true, 
+        "archive": true, 
+        "childActivities": [
+            "java.util.ArrayList", 
+            [
+                {
+                    "_type": "org.uengine.kernel.bpmn.StartEvent", 
+                    "dynamicChangeAllowed": true, 
+                    "elementView": {
+                        "_type": "org.uengine.kernel.view.DefaultActivityView", 
+                        "height": 30.0, 
+                        "id": "1", 
+                        "parent": "5cd16e9e-1533-9bb1-6fcb-47e59df7f3bd", 
+                        "shapeId": "OG.shape.bpmn.A_Task", 
+                        "style": "{\"stroke\":\"black\",\"fill-r\":\".5\",\"fill-cx\":\".5\",\"fill-cy\":\".5\",\"fill\":\"white\",\"fill-opacity\":0,\"label-position\":\"bottom\",\"stroke-width\":1.5,\"cursor\":\"move\"}", 
+                        "width": 30.0, 
+                        "x": 298.0, 
+                        "y": 135.0
+                    }, 
+                    "isDynamicChangeAllowed": true, 
+                    "name": {}, 
+                    "retryDelay": 60, 
+                    "tracingTag": "1"
+                }, 
+                {
+                    "_type": "org.uengine.kernel.bpmn.ServiceTask", 
+                    "dynamicChangeAllowed": true, 
+                    "elementView": {
+                        "_type": "org.uengine.kernel.view.DefaultActivityView", 
+                        "height": 100.0, 
+                        "id": "2", 
+                        "parent": "4127adfb-f7d4-7d56-7fb9-f5991dd551aa", 
+                        "shapeId": "OG.shape.bpmn.A_Task", 
+                        "style": "{\"stroke\":\"black\",\"fill-r\":1,\"fill-cx\":0.1,\"fill-cy\":0.1,\"fill\":\"#FFFFFF\",\"fill-opacity\":0,\"label-position\":\"center\",\"stroke-width\":1.2,\"r\":\"10\",\"cursor\":\"move\"}", 
+                        "width": 100.0, 
+                        "x": 421.0, 
+                        "y": 355.0
+                    }, 
+                    "isDynamicChangeAllowed": true, 
+                    "method": "GET", 
+                    "name": {
+                        "text": "신용평가"
+                    }, 
+                    "outputMapping": [
+                        {
+                            "argument": {
+                                "text": "$.creditRate"
+                            }, 
+                            "direction": "IN-OUT", 
+                            "variable": {
+                                "defaultValue": "", 
+                                "displayName": {}, 
+                                "name": "creditRate"
+                            }
+                        }
+                    ], 
+                    "retryDelay": 60, 
+                    "role": {
+                        "askWhenInit": true, 
+                        "displayName": {}, 
+                        "elementView": {
+                            "_type": "org.uengine.kernel.view.DefaultActivityView", 
+                            "height": 200.0, 
+                            "id": "4127adfb-f7d4-7d56-7fb9-f5991dd551aa", 
+                            "shapeId": "OG.shape.bpmn.A_Task", 
+                            "style": "{\"stroke\":\"black\",\"fill-r\":\".5\",\"fill-cx\":\".5\",\"fill-cy\":\".5\",\"fill\":\"#ffffff\",\"fill-opacity\":0,\"label-position\":\"center\",\"label-direction\":\"vertical\",\"vertical-align\":\"top\",\"cursor\":\"move\"}", 
+                            "width": 400.0, 
+                            "x": 425.0, 
+                            "y": 373.0
+                        }, 
+                        "name": "credit-service"
+                    }, 
+                    "tracingTag": "2", 
+                    "uriTemplate": "/credit/<%=ssn%>"
+                }, 
+                {
+                    "_type": "org.uengine.kernel.bpmn.EndEvent", 
+                    "dynamicChangeAllowed": true, 
+                    "elementView": {
+                        "_type": "org.uengine.kernel.view.DefaultActivityView", 
+                        "height": 30.0, 
+                        "id": "4", 
+                        "parent": "a11b2b68-e03f-03bf-5c29-8b3b954101e7", 
+                        "shapeId": "OG.shape.bpmn.A_Task", 
+                        "style": "{\"stroke\":\"black\",\"fill-r\":\".5\",\"fill-cx\":\".5\",\"fill-cy\":\".5\",\"fill\":\"white\",\"fill-opacity\":0,\"label-position\":\"bottom\",\"stroke-width\":3,\"cursor\":\"move\"}", 
+                        "width": 30.0, 
+                        "x": 809.0, 
+                        "y": 569.0
+                    }, 
+                    "isDynamicChangeAllowed": true, 
+                    "name": {
+                        "text": "가입승인"
+                    }, 
+                    "retryDelay": 60, 
+                    "tracingTag": "4"
+                }, 
+                {
+                    "_type": "org.uengine.kernel.bpmn.ServiceTask", 
+                    "dynamicChangeAllowed": true, 
+                    "elementView": {
+                        "_type": "org.uengine.kernel.view.DefaultActivityView", 
+                        "height": 100.0, 
+                        "id": "3", 
+                        "parent": "a11b2b68-e03f-03bf-5c29-8b3b954101e7", 
+                        "shapeId": "OG.shape.bpmn.A_Task", 
+                        "style": "{\"stroke\":\"black\",\"fill-r\":1,\"fill-cx\":0.1,\"fill-cy\":0.1,\"fill\":\"#FFFFFF\",\"fill-opacity\":0,\"label-position\":\"center\",\"stroke-width\":1.2,\"r\":\"10\",\"cursor\":\"move\"}", 
+                        "width": 100.0, 
+                        "x": 613.0, 
+                        "y": 567.0
+                    }, 
+                    "inputPayloadTemplate": "{ \n  \"ssn\": \"<%=ssn%>\", \n  \"firstName\": \"<%=firstName%>\", \n  \"lastName\": \"<%=lastName%>\"\n}", 
+                    "isDynamicChangeAllowed": true, 
+                    "method": "POST", 
+                    "name": {
+                        "text": "고객등록"
+                    }, 
+                    "retryDelay": 60, 
+                    "role": {
+                        "askWhenInit": true, 
+                        "displayName": {}, 
+                        "name": "insurance-service"
+                    }, 
+                    "skipIfNotFound": true, 
+                    "tracingTag": "3", 
+                    "uriTemplate": "/customer"
+                }, 
+                {
+                    "_type": "org.uengine.kernel.HumanActivity", 
+                    "allowAnonymous": true, 
+                    "description": {}, 
+                    "duration": 5, 
+                    "dynamicChangeAllowed": true, 
+                    "elementView": {
+                        "_type": "org.uengine.kernel.view.DefaultActivityView", 
+                        "height": 100.0, 
+                        "id": "5", 
+                        "parent": "5cd16e9e-1533-9bb1-6fcb-47e59df7f3bd", 
+                        "shapeId": "OG.shape.bpmn.A_Task", 
+                        "style": "{\"stroke\":\"black\",\"fill-r\":1,\"fill-cx\":0.1,\"fill-cy\":0.1,\"fill\":\"#FFFFFF\",\"fill-opacity\":0,\"label-position\":\"center\",\"stroke-width\":1.2,\"r\":\"10\"}", 
+                        "width": 100.0, 
+                        "x": 418.0, 
+                        "y": 134.0
+                    }, 
+                    "instruction": {}, 
+                    "isAllowAnonymous": true, 
+                    "isDynamicChangeAllowed": true, 
+                    "isSendEmailWorkitem": true, 
+                    "keyword": {}, 
+                    "name": {
+                        "text": "가입신청"
+                    }, 
+                    "parameters": [
+                        {
+                            "argument": {
+                                "text": "이름"
+                            }, 
+                            "direction": "IN-OUT", 
+                            "variable": {
+                                "defaultValue": "", 
+                                "displayName": {}, 
+                                "name": "firstName", 
+                                "type": "java.lang.String", 
+                                "typeClassName": "java.lang.String"
+                            }
+                        }, 
+                        {
+                            "argument": {
+                                "text": "성"
+                            }, 
+                            "direction": "IN-OUT", 
+                            "variable": {
+                                "defaultValue": "", 
+                                "displayName": {}, 
+                                "name": "lastName"
+                            }
+                        }, 
+                        {
+                            "argument": {
+                                "text": "주민번호"
+                            }, 
+                            "direction": "IN-OUT", 
+                            "variable": {
+                                "defaultValue": "", 
+                                "displayName": {
+                                    "text": "Social Security Number"
+                                }, 
+                                "name": "ssn"
+                            }
+                        }
+                    ], 
+                    "retryDelay": 60, 
+                    "role": {
+                        "askWhenInit": true, 
+                        "displayName": {}, 
+                        "name": "고객"
+                    }, 
+                    "sendEmailWorkitem": true, 
+                    "tool": "defaultHandler", 
+                    "tracingTag": "5"
+                }, 
+                {
+                    "_type": "org.uengine.kernel.bpmn.ExclusiveGateway", 
+                    "dynamicChangeAllowed": true, 
+                    "elementView": {
+                        "_type": "org.uengine.kernel.view.DefaultActivityView", 
+                        "height": 40.0, 
+                        "id": "6", 
+                        "parent": "4127adfb-f7d4-7d56-7fb9-f5991dd551aa", 
+                        "shapeId": "OG.shape.bpmn.A_Task", 
+                        "style": "{\"stroke\":\"black\",\"fill-r\":\".5\",\"fill-cx\":\".5\",\"fill-cy\":\".5\",\"fill\":\"white\",\"fill-opacity\":0,\"label-position\":\"bottom\",\"cursor\":\"move\"}", 
+                        "width": 40.0, 
+                        "x": 612.0, 
+                        "y": 354.0
+                    }, 
+                    "isDynamicChangeAllowed": true, 
+                    "name": {}, 
+                    "retryDelay": 60, 
+                    "tracingTag": "6"
+                }, 
+                {
+                    "_type": "org.uengine.kernel.bpmn.EndEvent", 
+                    "dynamicChangeAllowed": true, 
+                    "elementView": {
+                        "_type": "org.uengine.kernel.view.DefaultActivityView", 
+                        "height": 30.0, 
+                        "id": "7", 
+                        "parent": "4127adfb-f7d4-7d56-7fb9-f5991dd551aa", 
+                        "shapeId": "OG.shape.bpmn.A_Task", 
+                        "style": "{\"stroke\":\"black\",\"fill-r\":\".5\",\"fill-cx\":\".5\",\"fill-cy\":\".5\",\"fill\":\"white\",\"fill-opacity\":0,\"label-position\":\"bottom\",\"stroke-width\":3,\"cursor\":\"move\"}", 
+                        "width": 30.0, 
+                        "x": 810.0, 
+                        "y": 357.0
+                    }, 
+                    "isDynamicChangeAllowed": true, 
+                    "name": {
+                        "text": "거절"
+                    }, 
+                    "retryDelay": 60, 
+                    "tracingTag": "7"
+                }
+            ]
+        ], 
+        "defaultFlowchartViewOption": "vertical", 
+        "defaultFlowchartViewType": "swimlane", 
+        "duration": 10, 
+        "dynamicChangeAllowed": true, 
+        "id": "invoke.xml", 
+        "initiateByFirstWorkitem": true, 
+        "isAdhoc": true, 
+        "isDynamicChangeAllowed": true, 
+        "name": {
+            "text": " 신용평가가입"
+        }, 
+        "processVariableDescriptors": [
+            {
+                "defaultValue": "", 
+                "displayName": {}, 
+                "name": "firstName", 
+                "type": "java.lang.String", 
+                "typeClassName": "java.lang.String"
+            }, 
+            {
+                "defaultValue": "", 
+                "displayName": {}, 
+                "name": "lastName"
+            }, 
+            {
+                "defaultValue": "", 
+                "displayName": {
+                    "text": "Social Security Number"
+                }, 
+                "name": "ssn"
+            }, 
+            {
+                "defaultValue": "", 
+                "displayName": {
+                    "text": "신용도"
+                }, 
+                "name": "creditRate"
+            }
+        ], 
+        "retryDelay": 60, 
+        "roles": [
+            {
+                "askWhenInit": true, 
+                "displayName": {}, 
+                "elementView": {
+                    "_type": "org.uengine.kernel.view.DefaultActivityView", 
+                    "height": 164.0, 
+                    "id": "4127adfb-f7d4-7d56-7fb9-f5991dd551aa", 
+                    "shapeId": "OG.shape.bpmn.A_Task", 
+                    "style": "{\"stroke\":\"black\",\"fill-r\":\".5\",\"fill-cx\":\".5\",\"fill-cy\":\".5\",\"fill\":\"#ffffff\",\"fill-opacity\":0,\"label-position\":\"center\",\"label-direction\":\"vertical\",\"vertical-align\":\"top\",\"cursor\":\"move\"}", 
+                    "width": 671.0, 
+                    "x": 565.0, 
+                    "y": 355.0
+                }, 
+                "name": "credit-service"
+            }, 
+            {
+                "askWhenInit": true, 
+                "displayName": {}, 
+                "elementView": {
+                    "_type": "org.uengine.kernel.view.DefaultActivityView", 
+                    "height": 200.0, 
+                    "id": "a11b2b68-e03f-03bf-5c29-8b3b954101e7", 
+                    "shapeId": "OG.shape.bpmn.A_Task", 
+                    "style": "{\"stroke\":\"black\",\"fill-r\":\".5\",\"fill-cx\":\".5\",\"fill-cy\":\".5\",\"fill\":\"#ffffff\",\"fill-opacity\":0,\"label-position\":\"center\",\"label-direction\":\"vertical\",\"vertical-align\":\"top\",\"cursor\":\"move\"}", 
+                    "width": 672.0, 
+                    "x": 564.0, 
+                    "y": 555.0
+                }, 
+                "name": "insurance-service"
+            }, 
+            {
+                "askWhenInit": true, 
+                "displayName": {}, 
+                "elementView": {
+                    "_type": "org.uengine.kernel.view.DefaultActivityView", 
+                    "height": 200.0, 
+                    "id": "5cd16e9e-1533-9bb1-6fcb-47e59df7f3bd", 
+                    "shapeId": "OG.shape.bpmn.A_Task", 
+                    "style": "{\"stroke\":\"black\",\"fill-r\":\".5\",\"fill-cx\":\".5\",\"fill-cy\":\".5\",\"fill\":\"#ffffff\",\"fill-opacity\":0,\"label-position\":\"center\",\"label-direction\":\"vertical\",\"vertical-align\":\"top\",\"cursor\":\"move\"}", 
+                    "width": 673.0, 
+                    "x": 564.0, 
+                    "y": 153.0
+                }, 
+                "name": "고객"
+            }
+        ], 
+        "sequenceFlows": [
+            {
+                "condition": {
+                    "_type": "org.uengine.kernel.ExpressionEvaluateCondition", 
+                    "description": {}
+                }, 
+                "relationView": {
+                    "TERMINAL_IN_OUT": "_TERMINAL_C_INOUT_0", 
+                    "shapeId": "OG.shape.bpmn.C_Flow", 
+                    "style": "{\"stroke\":\"black\",\"fill-r\":\".5\",\"fill-cx\":\".5\",\"fill-cy\":\".5\",\"fill\":\"none\",\"fill-opacity\":0,\"label-position\":\"center\",\"stroke-width\":1.5,\"stroke-opacity\":1,\"edge-type\":\"plain\",\"arrow-start\":\"none\",\"arrow-end\":\"block\",\"stroke-dasharray\":\"\",\"stroke-linejoin\":\"round\",\"cursor\":\"pointer\"}", 
+                    "value": "[[663,568],[794,568]]"
+                }, 
+                "sourceRef": "3", 
+                "targetRef": "4"
+            }, 
+            {
+                "condition": {
+                    "_type": "org.uengine.kernel.ExpressionEvaluateCondition", 
+                    "description": {}
+                }, 
+                "relationView": {
+                    "TERMINAL_IN_OUT": "_TERMINAL_C_INOUT_0", 
+                    "shapeId": "OG.shape.bpmn.C_Flow", 
+                    "style": "{\"stroke\":\"black\",\"fill-r\":\".5\",\"fill-cx\":\".5\",\"fill-cy\":\".5\",\"fill\":\"none\",\"fill-opacity\":0,\"label-position\":\"center\",\"stroke-width\":1.5,\"stroke-opacity\":1,\"edge-type\":\"plain\",\"arrow-start\":\"none\",\"arrow-end\":\"block\",\"stroke-dasharray\":\"\",\"stroke-linejoin\":\"round\",\"cursor\":\"pointer\"}", 
+                    "value": "[[420,184],[420,305]]"
+                }, 
+                "sourceRef": "5", 
+                "targetRef": "2"
+            }, 
+            {
+                "condition": {
+                    "_type": "org.uengine.kernel.ExpressionEvaluateCondition", 
+                    "description": {}
+                }, 
+                "relationView": {
+                    "TERMINAL_IN_OUT": "_TERMINAL_C_INOUT_0", 
+                    "shapeId": "OG.shape.bpmn.C_Flow", 
+                    "style": "{\"stroke\":\"black\",\"fill-r\":\".5\",\"fill-cx\":\".5\",\"fill-cy\":\".5\",\"fill\":\"none\",\"fill-opacity\":0,\"label-position\":\"center\",\"stroke-width\":1.5,\"stroke-opacity\":1,\"edge-type\":\"plain\",\"arrow-start\":\"none\",\"arrow-end\":\"block\",\"stroke-dasharray\":\"\",\"stroke-linejoin\":\"round\",\"cursor\":\"pointer\"}", 
+                    "value": "[[313,136],[368,136]]"
+                }, 
+                "sourceRef": "1", 
+                "targetRef": "5"
+            }, 
+            {
+                "condition": {
+                    "_type": "org.uengine.kernel.ExpressionEvaluateCondition", 
+                    "description": {}
+                }, 
+                "relationView": {
+                    "TERMINAL_IN_OUT": "_TERMINAL_C_INOUT_0", 
+                    "shapeId": "OG.shape.bpmn.C_Flow", 
+                    "style": "{\"stroke\":\"black\",\"fill-r\":\".5\",\"fill-cx\":\".5\",\"fill-cy\":\".5\",\"fill\":\"none\",\"fill-opacity\":0,\"label-position\":\"center\",\"stroke-width\":1.5,\"stroke-opacity\":1,\"edge-type\":\"plain\",\"arrow-start\":\"none\",\"arrow-end\":\"block\",\"stroke-dasharray\":\"\",\"stroke-linejoin\":\"round\",\"cursor\":\"pointer\"}", 
+                    "value": "[[471,356],[594,356]]"
+                }, 
+                "sourceRef": "2", 
+                "targetRef": "6"
+            }, 
+            {
+                "condition": {
+                    "_type": "org.uengine.kernel.ExpressionEvaluateCondition", 
+                    "conditionExpression": "instance.get(\"creditRate\") > \"B\"", 
+                    "description": {}
+                }, 
+                "name": "신용도 B미만", 
+                "relationView": {
+                    "TERMINAL_IN_OUT": "_TERMINAL_C_INOUT_0", 
+                    "shapeId": "OG.shape.bpmn.C_Flow", 
+                    "style": "{\"stroke\":\"black\",\"fill-r\":\".5\",\"fill-cx\":\".5\",\"fill-cy\":\".5\",\"fill\":\"none\",\"fill-opacity\":0,\"label-position\":\"center\",\"stroke-width\":1.5,\"stroke-opacity\":1,\"edge-type\":\"plain\",\"arrow-start\":\"none\",\"arrow-end\":\"block\",\"stroke-dasharray\":\"\",\"stroke-linejoin\":\"round\",\"cursor\":\"pointer\"}", 
+                    "value": "[[630,356],[795,356]]"
+                }, 
+                "sourceRef": "6", 
+                "targetRef": "7"
+            }, 
+            {
+                "condition": {
+                    "_type": "org.uengine.kernel.Otherwise", 
+                    "description": {}
+                }, 
+                "name": "신용도 B이상", 
+                "relationView": {
+                    "TERMINAL_IN_OUT": "_TERMINAL_C_INOUT_0", 
+                    "shapeId": "OG.shape.bpmn.C_Flow", 
+                    "style": "{\"stroke\":\"black\",\"fill-r\":\".5\",\"fill-cx\":\".5\",\"fill-cy\":\".5\",\"fill\":\"none\",\"fill-opacity\":0,\"label-position\":\"center\",\"stroke-width\":1.5,\"stroke-opacity\":1,\"edge-type\":\"plain\",\"arrow-start\":\"none\",\"arrow-end\":\"block\",\"stroke-dasharray\":\"\",\"stroke-linejoin\":\"round\",\"cursor\":\"pointer\"}", 
+                    "value": "[[612,374],[612,517]]"
+                }, 
+                "sourceRef": "6", 
+                "targetRef": "3"
+            }
+        ], 
+        "simulationInputFrequency": 10, 
+        "simulationInstanceCount": 10
+    }
+}
+```
+</details>
+
+# 서비스 디컴퍼지션
+- Credit service (신용평가 서비스)
+- GMV (goverment of motor vehicle; 교통부) service
+- Insurance service (자동차 보험 가입 서비스)
+
+- [참고] 각 서비스들에 대한 사용법 및 API 의 이해:  https://github.com/jinyoung/sw-modeling-example-msa
+
+# Registry & API Gateway 서비스
+- Registry: 유연한 서비스 연동과 발견을 위한 Registry 서비스 
+- API Gateway: 서비스 접근 단일화와 보안 처리 일원화를 위한 Proxy 서비스
+
+# 테스트 과정
+
+
+
