@@ -70,7 +70,7 @@ The vue component that provides a user interface for the activity:
     >
 
 
-<!----------------- 2. property mappings from UI and activity's data -------------------->
+<!----------------- 2. property mappings from UI and activity data -------------------->
 
 
       <template slot="properties-contents">
