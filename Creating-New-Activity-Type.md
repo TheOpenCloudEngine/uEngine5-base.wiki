@@ -5,7 +5,7 @@ To create a new activity type, you need to implement those classes and vuejs com
 1. Activity class (extends org.uengine.kernel.DefaultActivity)
 1. VueJS component 
 
-And register that VueJS class in the list of ...
+And register that VueJS component to the list of the context menu of task.
 
 
 ## Example:
@@ -138,7 +138,9 @@ The vue component that provides a user interface for the activity:
   import IBpmn from '../IBpmn'
   export default {
     mixins: [IBpmn],
-    name: 'bpmn-service-task',
+
+/// -----------------   2:  name of the vue component ------------------- //
+    name: 'bpmn-service-task',     
     props: {},
     created: function(){
       if(!this.activity.role)
@@ -213,6 +215,56 @@ There are several parts to be implemented:
 ![](https://user-images.githubusercontent.com/487999/33864827-f184f88c-df31-11e7-8943-982255edf96c.png)
 ![](https://user-images.githubusercontent.com/487999/33864775-b87708c8-df31-11e7-9fc9-5aba1887db46.png)
 
-```
+The source code for launching the list of task types can be found at BpmnComponentChanger.vue (https://github.com/TheOpenCloudEngine/uEngine5-base/blob/master/front-end/src/components/bpmn/BpmnComponentChanger.vue).
+
+You should edit the vue file directly for now. (If you don't want to change the original file, copy the .vue file and locate it in your project and override the tag name by using Vue.component('bpmn-component-changer', NewComponent))
+
+```js
+        else if (this.bpmnComponent.type == 'Task') {
+          this.items = [
+            {
+              component: 'bpmn-task',
+              label: 'Task',
+              icon: 'bpmn-icon-task-none'
+            },
+            {
+              component: 'bpmn-send-task',
+              label: 'Send Task',
+              icon: 'bpmn-icon-send-task'
+            },
+            {
+              component: 'bpmn-receive-task',
+              label: 'Receive Task',
+              icon: 'bpmn-icon-receive-task'
+            },
+            {
+              component: 'bpmn-user-task',
+              label: 'User Task',
+              icon: 'bpmn-icon-user-task'
+            },
+            {
+              component: 'bpmn-manual-task',
+              label: 'Manual Task',
+              icon: 'bpmn-icon-manual-task'
+            },
+            {
+              component: 'bpmn-business-task',
+              label: 'Business Task',
+              icon: 'bpmn-icon-business-rule-task'
+            },
+// ------------- append your new activity vue component here -----------------
+            {
+              component: 'bpmn-service-task',  // the vue component name specified. we have marked with comment -
+ "2:  name of the vue component" above
+              label: 'Service Task',     
+              icon: 'bpmn-icon-service-task'   // the icon showed in the list
+            },
+
+...
+          ]
+        }
+
 
 ```
+
+That's it.
