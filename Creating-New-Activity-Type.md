@@ -1,6 +1,6 @@
 # Creating New Activity Type
 
-To create a new activity type, you need to implement those classes and vuejs components for that:
+To create a new activity type, you need to implement activity class and vuejs component corresponding to the logic and configuration UI for that:
 
 1. Activity class (extends org.uengine.kernel.DefaultActivity)
 1. VueJS component 
