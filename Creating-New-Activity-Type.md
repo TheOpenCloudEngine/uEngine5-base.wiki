@@ -158,7 +158,7 @@ The vue component that provides a user interface for the activity:
         return 'org.uengine.kernel.bpmn.ServiceTask'       
       },
 
-// ------------------  4. initialization for activity in javascript format which reflects the UI --------//
+// ------------------  5. initialization for activity in javascript format which reflects the UI --------//
       createNew(newTracingTag, x, y, width, height){
         return {
           _type: this.className(),
@@ -206,9 +206,11 @@ There are several parts to be implemented:
 
 1. Give the representative symbol image url for the activity. 
 1. Bind vueJS components to input the activity's properties.
+1. Give the html tag name of the vue component.
 1. Give the activity class type name. it is used for adding '_type' information so that the json object can be properly deserialized by the definition / process service.
 1. Initialize the property UI by initializing the activity data in javascript.
 
+It must be located in the project - 'front-end/src/components/bpmn/task'
 
 ### Finally, add the component in the list of the configuration context menu
 
