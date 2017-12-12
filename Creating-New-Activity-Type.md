@@ -139,7 +139,7 @@ The vue component that provides a user interface for the activity:
   export default {
     mixins: [IBpmn],
 
-/// -----------------   2:  name of the vue component ------------------- //
+/// -----------------   3:  name of the vue component ------------------- //
     name: 'bpmn-service-task',     
     props: {},
     created: function(){
@@ -153,7 +153,7 @@ The vue component that provides a user interface for the activity:
       type(){
         return 'Task'
       },
-// ------------------  3. The actual class name of created activity above ----------------------//
+// ------------------  4. The actual class name of created activity above ----------------------//
       className(){
         return 'org.uengine.kernel.bpmn.ServiceTask'       
       },
@@ -255,7 +255,7 @@ You should edit the vue file directly for now. (If you don't want to change the 
 // ------------- append your new activity vue component here -----------------
             {
               component: 'bpmn-service-task',  // the vue component name specified. we have marked with comment -
- "2:  name of the vue component" above
+ "3:  name of the vue component" above
               label: 'Service Task',     
               icon: 'bpmn-icon-service-task'   // the icon showed in the list
             },
