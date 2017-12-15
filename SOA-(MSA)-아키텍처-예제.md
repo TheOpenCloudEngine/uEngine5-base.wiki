@@ -446,6 +446,10 @@
 - API Gateway: 서비스 접근 단일화와 보안 처리 일원화를 위한 Proxy 서비스
 
 # 테스트 과정
+- 설치 필요한 프로그램
+1. Visual Paradigm
+1. IntelliJ
+1. Maven
 
 
 
