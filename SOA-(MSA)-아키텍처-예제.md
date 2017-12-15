@@ -452,10 +452,15 @@
 
 # 테스트 과정
 - IntelliJ와 Visual Paradigm의 연동
- 1. Visual Paradigm 실행 (
+ 1. Visual Paradigm 실행
  2. Windows 메뉴 탭 클릭 - Integration - IDE Integration 
 ![](https://user-images.githubusercontent.com/16382067/34024405-3d65b1a8-e18d-11e7-8ad8-e9d29da2d249.PNG)
  3. IntelliJ IDEA / Android Studio Integration 선택 후, Next - IntelliJ 설치 경로 설정
 ![vp intellij2](https://user-images.githubusercontent.com/16382067/34024497-c074037e-e18d-11e7-8080-43d7cad38b77.PNG)
     - 만약 Windows에서 에러가 날 경우, Visual Paradigm을 관리자 권한으로 실행시켜줘야함.
+ 4. IntelliJ 재 실행.
 
+- IntelliJ 프로젝트 시작
+ 1. MAVEN 프로젝트로 새로운 프로젝트 생성
+  - Create from archtype은 체크 해제
+![intellij project](https://user-images.githubusercontent.com/16382067/34024911-2edb84ca-e190-11e7-8d42-ff881e6d62ff.png)
