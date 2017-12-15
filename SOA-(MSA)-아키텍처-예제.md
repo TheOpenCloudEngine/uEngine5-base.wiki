@@ -489,3 +489,20 @@
 ![generate code](https://user-images.githubusercontent.com/16382067/34030024-a1548542-e1ae-11e7-84e6-86256b085030.png)
  17. OK를 누르면 Database Server를 설정하는 창이 뜨는 경우, Database를 설정하여 준다.
  18. 다시 IntelliJ에서 Project로 돌아와서 src/main/java/com.autoinsurance를 확인해보면 소스코드가 생성된 것을 확인 할 수 있다.
+ 19. Customer class를 열어보면, 오류가 나는 것을 알 수 있다. 이 오류는 ORM.jar를 불러오지 못하여서 인데, ORM.jar를 부르지 않고, pom.xml파일을 [pom.xml 링크](https://github.com/jinyoung/sw-modeling-example/blob/master/pom.xml) 좌측 링크를 타고 들어가서 해당 pom.xml과 같이 작성하여 준다.
+ 20. 다시 Visual Paradigm으로 돌아가, Vehicle의 Attribute를 보면 ID라는것이 int타입으로 설정이 되어있는데, 이것을 java.lang.Integer로 수정하여 준다. 그리고 다시 Generate Code를 하여준다.
+
+- Application 형태로 만들기
+1. 각각(Customer, Vehicle)의 Repository를 만들어준다.
+  ```
+  Ex) Vehicle Repository
+
+  public interface VehicleRepository extends PagingAndSortingRepository<Vehicle, Integer>
+  ```
+  - 마지막의 <Vehicle, Integer>는, <Class와, PrimaryKey의 형태>를 이야기한다.
+2. Application과 WebConfig를 작성하여준다.
+```
+[Application.java](https://github.com/jinyoung/sw-modeling-example/blob/master/src/main/java/com/autoinsurance/Application.java) //[WebConfig](https://github.com/jinyoung/sw-modeling-example/blob/master/src/main/java/com/autoinsurance/WebConfig.java)
+
+해당 링크 소스를 붙여넣기하여 만들어주면 된다. package의 위치가 다를 경우, 수정하여 주면 된다.
+```
