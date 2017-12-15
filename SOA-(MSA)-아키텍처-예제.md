@@ -592,6 +592,7 @@ public class Credit {
 ```
 예시 
 
+@FeignClient(serviceId = "credit-service")
 public interface CreditService {
     @RequestMapping(path="/credits/{ssn}", method = RequestMethod.GET)
     public Credit getCredit(@PathVariable("ssn") String ssn);
@@ -609,5 +610,32 @@ public interface CreditService {
 			throw new RuntimeException("신용도 부족입니다.");
 		}
 	}
+```
+
+- FeignClient
+1. autoinsurance안의 CreditService를 확인해보면, @FeignClient가 있다. 해당 serviceId로 실행이 되어있다라는것이 Eureka서버에 등록이 되어 있다.
+```
+Eureka 서버는 https://github.com/jinyoung/sw-modeling-example-msa/를 받은 후, 
+registry-service를 mvn spring-boot:run 하여 실행하면 된다.
+실행 후, localhost:8761로 접속을 하여 확인할 수 있다.
+```
+2. Eureka서버를 실행하면 등록이 되어있는것이 없는데, 등록을 위해서 CreditService프로젝트에서 resource폴더안에 application.yml 파일을 작성해주어야한다.
+```
+Application.yml
+
+server:
+  port: ${port:8083}
+  servletPath: /
+
+spring:
+  application:
+    name: credit-service
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+    healthcheck:
+      enabled: true
 ```
 
