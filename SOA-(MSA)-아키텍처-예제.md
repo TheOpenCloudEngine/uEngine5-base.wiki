@@ -491,7 +491,8 @@
  1. OK를 누르면 Database Server를 설정하는 창이 뜨는 경우, Database를 설정하여 준다.
  1. 다시 IntelliJ에서 Project로 돌아와서 src/main/java/com.autoinsurance를 확인해보면 소스코드가 생성된 것을 확인 할 수 있다.
  1. Customer class를 열어보면, 오류가 나는 것을 알 수 있다. 이 오류는 ORM.jar를 불러오지 못하여서 인데, ORM.jar를 부르지 않고, pom.xml파일을 [pom.xml 링크](https://github.com/jinyoung/sw-modeling-example/blob/master/pom.xml) 좌측 링크를 타고 들어가서 해당 pom.xml과 같이 작성하여 준다.
- 20. 다시 Visual Paradigm으로 돌아가, Vehicle의 Attribute를 보면 ID라는것이 int타입으로 설정이 되어있는데, 이것을 java.lang.Integer로 수정하여 준다. 그리고 다시 Generate Code를 하여준다.
+    - 10번째 줄의 <parent> 부터 140번째 줄의 </profiles>까지만 복사 붙여넣기 하여준다.
+ 1. 다시 Visual Paradigm으로 돌아가, Vehicle의 Attribute를 보면 ID라는것이 int타입으로 설정이 되어있는데, 이것을 java.lang.Integer로 수정하여 준다. 그리고 다시 Generate Code를 하여준다.
 
 - Application 형태로 만들기
 1. 각각(Customer, Vehicle)의 Repository를 만들어준다.
@@ -508,5 +509,5 @@
 
 - CreditService 만들기
 1. 위의 insurance를 만들때와 같이 VisualParadigm에서 만들면 된다.
-1. Class Diagram은 Credit 한개만 만들면 되고, 설정은 아래와 같이 해주면 된다.
+1. Class Diagram은 Credit 한개만 만들면 되고, 설정은 아래와 같이 해주면 된다. 나머지는 위의 작업과 같다.
 ![credit](https://user-images.githubusercontent.com/16382067/34032760-d66fce06-e1ba-11e7-8a3b-71cba8398ce1.png)
