@@ -452,5 +452,5 @@
 
 # 테스트 과정
 - IntelliJ와 Visual Paradigm의 연동
--- Visual Paradigm 실행 후, Windows 메뉴 탭 클릭
+- Visual Paradigm 실행 후, Windows 메뉴 탭 클릭
 
