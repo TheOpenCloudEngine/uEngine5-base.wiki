@@ -449,6 +449,7 @@
 1. Visual Paradigm
 1. IntelliJ
 1. Maven
+1. httpie
 
 # 테스트 과정
 - IntelliJ와 Visual Paradigm의 연동
@@ -520,3 +521,31 @@ mvn spring-boot:run -Dserver.port={포트번호}
 
 로 실행시켜주면 된다.
 ```
+
+- autoinsurance와 Creditservice의 연동
+
+1. autoinsurance 프로젝트를 실행시킨 후, Customer Class를 수정한다.
+1. Customer는 Serializable만 implements가 되어있는데 BeforeSave를 추가해준다.
+1. BeforeSave를 추가해주면, beforeSave()라는 이벤트를 구현할 수 있다. 구현 결과는 아래와 같다.
+```
+	public void beforeSave() {
+		//REST 호출 to Credit 서비스로, 신용도를 리턴.
+		//http localhost:8083/credits/{getSsn()}
+
+		RestTemplate restTemplate = new RestTemplate();
+
+		String uri= "http://localhost:8083/credits/" + getSsn();
+
+		ResponseEntity<String> response = null;
+		response = restTemplate.exchange(uri, HttpMethod.GET, null, String.class);
+
+		String result = response.getBody();
+
+		String creditRate = JsonPath.read(result, "$.creditRate");
+
+		if(creditRate.compareTo("B") > 0) {
+			throw new RuntimeException("신용도 부족입니다");
+		}
+	}
+```
+
