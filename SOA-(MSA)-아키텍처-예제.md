@@ -501,8 +501,5 @@
   ```
   - 마지막의 <Vehicle, Integer>는, <Class와, PrimaryKey의 형태>를 이야기한다.
 2. Application과 WebConfig를 작성하여준다.
-```
 [Application.java](https://github.com/jinyoung/sw-modeling-example/blob/master/src/main/java/com/autoinsurance/Application.java) //[WebConfig](https://github.com/jinyoung/sw-modeling-example/blob/master/src/main/java/com/autoinsurance/WebConfig.java)
-
 해당 링크 소스를 붙여넣기하여 만들어주면 된다. package의 위치가 다를 경우, 수정하여 주면 된다.
-```
