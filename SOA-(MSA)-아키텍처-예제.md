@@ -464,3 +464,5 @@
  1. MAVEN 프로젝트로 새로운 프로젝트 생성
   - Create from archtype은 체크 해제
 ![intellij project](https://user-images.githubusercontent.com/16382067/34024911-2edb84ca-e190-11e7-8d42-ff881e6d62ff.png)
+ 2. GroupID - com.insuarance / ArtifactId - autoinsuarance
+ 3. 프로젝트 명과, 프로젝트 설치 경로 설정 후 프로젝트 생성
