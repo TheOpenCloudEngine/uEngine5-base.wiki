@@ -466,3 +466,20 @@
 ![intellij project](https://user-images.githubusercontent.com/16382067/34024911-2edb84ca-e190-11e7-8d42-ff881e6d62ff.png)
  2. GroupID - com.insuarance / ArtifactId - autoinsuarance
  3. 프로젝트 명과, 프로젝트 설치 경로 설정 후 프로젝트 생성
+
+- IntelliJ에서 Visual Paradigm 이용
+ 1. 프로젝트 폴더에서 우클릭 - Visual paradigm 탭 - Open Visual paradigm
+![intellij project2](https://user-images.githubusercontent.com/16382067/34026929-bf3d3aa2-e19c-11e7-8c4f-78cd8fafc774.png)
+ 2. IntelliJ 좌측 탭 중, Project Explorer 선택
+ 3. Diagram Navigator에서, UML Diagrams - Class Diagram을 새로 생성해 준다.
+ 4. 클래스 이름은 com.autoinsuarance로 생성하여 준다.
+ 5. 클래스를 추가해 준다. (Class 클릭 후, 오른쪽 캔버스에 클릭하면 생성 된다.)
+ 6. 먼저 추가된 클래스에 Customer라는 이름을 부여해주고, 해당 클래스를 선택하면, 선택한 클래스 우측 상단에 선 표시를 선택하여 준다.
+ 7. Relation 목록중, Aggregation -> Class를 선택하여 준다.
+ 8. 생성된 클래스는 Vehicle이라는 이름을 부여하여 준다.
+ 9. Relation의 좌측 끝을 더블클릭해주면 Association End From, 우측 끝을 더블클릭해주면 Association End To이 나온다.
+ 10. End From가 1개 일때, End to는 여러개가 될 수 있다는 설정과, 각각의 Role Name을 설정해 준다. (아래 그림 참조)
+ 11. 각각의 요소에 attribute를 준다. (타입을 주지 않아도 되지만, DB생성시 타입정보가 없으면 오류가 나므로 타입을 넣어준다.)
+![vp de](https://user-images.githubusercontent.com/16382067/34027211-96ef3eea-e19e-11e7-9d55-3d8b88059a32.png)
+ 12. 두개의 Class에 StereoType으로 ORM Persistable 설정하여 준다.
+ 13. Relation에도 ORM Persistable을 주어야한다. Relation 우클릭 후, StereoType이 아닌, ORM 탭 - Persitable - Yes를 선택하여준다.
