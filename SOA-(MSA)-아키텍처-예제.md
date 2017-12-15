@@ -510,4 +510,5 @@
 - CreditService 만들기
 1. 위의 insurance를 만들때와 같이 VisualParadigm에서 만들면 된다.
 1. Class Diagram은 Credit 한개만 만들면 되고, 설정은 아래와 같이 해주면 된다. 나머지는 위의 작업과 같다.
+
 ![credit](https://user-images.githubusercontent.com/16382067/34032760-d66fce06-e1ba-11e7-8a3b-71cba8398ce1.png)
