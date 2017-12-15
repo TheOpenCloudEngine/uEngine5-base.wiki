@@ -467,7 +467,7 @@
  2. GroupID - com.insuarance / ArtifactId - autoinsuarance
  3. 프로젝트 명과, 프로젝트 설치 경로 설정 후 프로젝트 생성
 
-- IntelliJ에서 Visual Paradigm 이용
+- IntelliJ에서 Visual Paradigm 이용하여 소스코드 생성
  1. 프로젝트 폴더에서 우클릭 - Visual paradigm 탭 - Open Visual paradigm
 ![intellij project2](https://user-images.githubusercontent.com/16382067/34026929-bf3d3aa2-e19c-11e7-8c4f-78cd8fafc774.png)
  2. IntelliJ 좌측 탭 중, Project Explorer 선택
@@ -483,3 +483,9 @@
 ![vp de](https://user-images.githubusercontent.com/16382067/34027211-96ef3eea-e19e-11e7-9d55-3d8b88059a32.png)
  12. 두개의 Class에 StereoType으로 ORM Persistable 설정하여 준다.
  13. Relation에도 ORM Persistable을 주어야한다. Relation 우클릭 후, StereoType이 아닌, ORM 탭 - Persitable - Yes를 선택하여준다.
+ 14. Modeling - ORM - Syncronized to Entity Relationship Diagram을 눌러서 변환 시켜준다.
+ 15. 변환시켜준 후, Modeling - ORM - Generate Code를 선택한다.
+ 16. 두 곳을 수정하여주는데, Framework를 JPA로, Persistent API를 POJO로 수정하여 준다.
+![generate code](https://user-images.githubusercontent.com/16382067/34030024-a1548542-e1ae-11e7-84e6-86256b085030.png)
+ 17. OK를 누르면 Database Server를 설정하는 창이 뜨는 경우, Database를 설정하여 준다.
+ 18. 다시 IntelliJ에서 Project로 돌아와서 src/main/java/com.autoinsurance를 확인해보면 소스코드가 생성된 것을 확인 할 수 있다.
