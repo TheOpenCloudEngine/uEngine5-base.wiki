@@ -522,7 +522,7 @@ mvn spring-boot:run -Dserver.port={포트번호}
 로 실행시켜주면 된다.
 ```
 
-- autoinsurance와 Creditservice의 연동
+- autoinsurance와 Creditservice의 연동(1)
 
 1. autoinsurance 프로젝트를 실행시킨 후, Customer Class를 수정한다.
 1. Customer는 Serializable만 implements가 되어있는데 BeforeSave를 추가해준다.
@@ -547,6 +547,66 @@ mvn spring-boot:run -Dserver.port={포트번호}
 
 		if(creditRate.compareTo("B") > 0) {
 			throw new RuntimeException("신용도 부족입니다");
+		}
+	}
+```
+```
+결과
+
+cmd에서 http localhost:8083/credits ssn=930117 creditRate=C 와 같이 등록을 해놓은 뒤, 
+http localhost:8084/customers ssn="930117" firstName="Kim"를 보낼경우, "신용도 부족입니다"라는 메세지가 나온다.
+http localhost:8083/credits ssn=930117 creditRate=A로 등록을 해놓은 경우에는 정상적으로 등록이 된다.
+```
+
+- autoinsurance와 Creditservice의 연동(2)
+  - 위의 방법을 다른형태로 구현하는 방법.
+1. autoinsurance에 일반적인 POJO 형태의 Credit으로 만들어 준다.
+```
+예시
+
+public class Credit {
+    String ssn;
+    String creditRate;
+
+    public String getSsn() {
+        return ssn;
+    }
+
+    public void setSsn(String ssn) {
+        this.ssn = ssn;
+    }
+
+    public String getCreditRate() {
+        return creditRate;
+    }
+
+    public void setCreditRate(String creditRate) {
+        this.creditRate = creditRate; 
+    }
+
+}
+
+형태는 http http://localhost:8083/profile/credits 에서 각 attribute의 속성을 확인 후에 만들어주면 된다.
+```
+2. 위의 Credit을 만들어 준 후에, CreditService라는 것을 만들어준다.
+```
+예시 
+
+public interface CreditService {
+    @RequestMapping(path="/credits/{ssn}", method = RequestMethod.GET)
+    public Credit getCredit(@PathVariable("ssn") String ssn);
+}
+```
+3. Customer의 beforeSave methods를 수정하여준다.
+```
+	public void beforeSave() {
+		CreditService creditService = MetaworksRemoteService.getInstance().getBeanFactory().getBean(CreditService.class);
+
+		Credit credit = creditService.getCredit(getSsn());
+		String creditRate = credit.getCreditRate();
+
+		if(creditRate.compareTo("B") > 0) {
+			throw new RuntimeException("신용도 부족입니다.");
 		}
 	}
 ```
