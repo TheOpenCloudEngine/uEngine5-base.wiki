@@ -445,11 +445,12 @@
 - Registry: 유연한 서비스 연동과 발견을 위한 Registry 서비스 
 - API Gateway: 서비스 접근 단일화와 보안 처리 일원화를 위한 Proxy 서비스
 
-# 테스트 과정
-- 설치 필요한 프로그램
+# 설치 필요한 프로그램
 1. Visual Paradigm
 1. IntelliJ
 1. Maven
 
-
+# 테스트 과정
+- IntelliJ와 Visual Paradigm의 연동
+-- Visual Paradigm 실행 후, Windows 메뉴 탭 클릭
 
