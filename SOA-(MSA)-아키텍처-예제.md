@@ -533,15 +533,17 @@ mvn spring-boot:run -Dserver.port={포트번호}
 		//http localhost:8083/credits/{getSsn()}
 
 		RestTemplate restTemplate = new RestTemplate();
-
+                // RestTemplate을 불러온다.
 		String uri= "http://localhost:8083/credits/" + getSsn();
+                // 연동 해야하는 uri(이 경우, credits)를 불러온다.
 
 		ResponseEntity<String> response = null;
 		response = restTemplate.exchange(uri, HttpMethod.GET, null, String.class);
-
+                
 		String result = response.getBody();
 
 		String creditRate = JsonPath.read(result, "$.creditRate");
+                //데이터를 Json형식으로 받아오므로 바꿔줘야한다.
 
 		if(creditRate.compareTo("B") > 0) {
 			throw new RuntimeException("신용도 부족입니다");
