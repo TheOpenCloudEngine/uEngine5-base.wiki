@@ -515,11 +515,17 @@
 ![credit](https://user-images.githubusercontent.com/16382067/34032760-d66fce06-e1ba-11e7-8a3b-71cba8398ce1.png)
 
 ```
-만약 mvn spring-boot:run을 그냥 실행한다면 기존에 실행했던 insurance와 포트가 충돌되므로, 
+만약 mvn spring-boot:run을 그냥 실행한다면 기존에 실행했던 autoinsurance와 포트가 충돌되므로, 
 
 mvn spring-boot:run -Dserver.port={포트번호}
 
 로 실행시켜주면 된다.
+
+autoinsurance를 8083, creditservice를 8084로 실행시킨 경우
+
+실행 후, http localhost:8083/ , http http localhost:8084/를 실행하여 접근이 가능한지 확인 가능하다.
+
+데이터 추가는 http localhost:{포트}/{접근할 클래스}/ {추가할 데이터}={데이터} 를 입력해 주면 된다.
 ```
 
 - autoinsurance와 Creditservice의 연동(1)
@@ -619,12 +625,12 @@ Eureka 서버는 https://github.com/jinyoung/sw-modeling-example-msa/를 받은 
 registry-service를 mvn spring-boot:run 하여 실행하면 된다.
 실행 후, localhost:8761로 접속을 하여 확인할 수 있다.
 ```
-2. Eureka서버를 실행하면 등록이 되어있는것이 없는데, 등록을 위해서 CreditService프로젝트에서 resource폴더안에 application.yml 파일을 작성해주어야한다.
+2. Eureka서버를 실행하면 등록이 되어있는것이 없는데, 등록을 위해서 프로젝트안의 resource폴더안에 application.yml 파일을 작성해주어야한다.
 ```
-Application.yml
+application.yml
 
 server:
-  port: ${port:8083}
+  port: ${port:(포트번호)}
   servletPath: /
 
 spring:
@@ -638,4 +644,213 @@ eureka:
     healthcheck:
       enabled: true
 ```
+그리고 eureka 사용을 위하여, Application.java에 @EnableEurekaClient를 추가해주고, pom.xml을 수정해준다.
 
+```pom.xml
+    <dependencyManagement>
+        <dependencies>
+
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>Dalston.SR4</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+        </dependencies>
+
+    </dependencyManagement>
+
+
+
+    <dependencies>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-rest</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-eureka</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-ribbon</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-feign</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.netflix.hystrix</groupId>
+            <artifactId>hystrix-javanica</artifactId>
+        </dependency>
+
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.hibernate</groupId>
+                    <artifactId>hibernate-entitymanager</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-actuator</artifactId>
+        </dependency>
+
+
+
+        <dependency>
+            <groupId>org.uengine.metaworks</groupId>
+            <artifactId>metaworks4</artifactId>
+            <version>1.0.1-SNAPSHOT</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.uengine</groupId>
+            <artifactId>uengine-resource-manager</artifactId>
+            <version>4.1.0-SNAPSHOT</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.uengine</groupId>
+            <artifactId>uengine-bpmn-modeler</artifactId>
+            <version>4.1.0-SNAPSHOT</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.uengine</groupId>
+            <artifactId>uengine-persistence-couchbase</artifactId>
+            <version>4.1.0-SNAPSHOT</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.uengine</groupId>
+            <artifactId>bpmn-model</artifactId>
+            <version>4.1.0-SNAPSHOT</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+        </dependency>
+
+    </dependencies>
+
+
+
+    <repositories>
+        <!--<repository>-->
+        <!--<id>spring-releases</id>-->
+        <!--<url>https://repo.spring.io/libs-release</url>-->
+        <!--</repository>-->
+        <repository>
+            <id>ossrh</id>
+            <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+
+
+
+    <pluginRepositories>
+        <pluginRepository>
+            <id>spring-releases</id>
+            <url>https://repo.spring.io/libs-release</url>
+        </pluginRepository>
+    </pluginRepositories>
+
+    <profiles>
+        <profile>
+            <id>war</id>
+            <properties>
+                <packaging.type>war</packaging.type>
+            </properties>
+            <dependencies>
+                <dependency>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-starter-tomcat</artifactId>
+                    <scope>provided</scope>
+                </dependency>
+            </dependencies>
+            <build>
+                <finalName>${project.artifactId}</finalName>
+                <plugins>
+                    <plugin>
+                        <groupId>org.springframework.boot</groupId>
+                        <artifactId>spring-boot-maven-plugin</artifactId>
+                    </plugin>
+                    <plugin>
+                        <artifactId>maven-clean-plugin</artifactId>
+                        <version>2.5</version>
+                        <executions>
+                            <execution>
+                                <id>auto-clean</id>
+                                <phase>initialize</phase>
+                                <goals>
+                                    <goal>clean</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+
+
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+
+                <configuration>
+                    <addResources>true</addResources>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>com.spotify</groupId>
+                <artifactId>docker-maven-plugin</artifactId>
+                <version>1.0.0</version>
+                <configuration>
+                    <imageName>${project.artifactId}</imageName>
+                    <dockerDirectory>.</dockerDirectory>
+                    <resources>
+                        <resource>
+                            <targetPath>/</targetPath>
+                            <directory>${project.build.directory}</directory>
+                            <include>${project.build.finalName}.jar</include>
+                        </resource>
+                    </resources>
+                </configuration>
+            </plugin>
+
+        </plugins>
+    </build>
+```
+- pom.xml 수정 후, eureka서버 접속(http://localhost:8761/)을 해보면 현재 서비스가 떠있는 것을 확인 할 수 있다.
+![eureka](https://user-images.githubusercontent.com/16382067/34080715-cc88e91e-e385-11e7-8b36-853c56fa5475.png)
