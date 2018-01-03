@@ -620,6 +620,7 @@ http localhost:8080/version
 ```
 # 마이너 버전업 v1.0 -> v1.1
 http POST localhost:8080/version
+
 # 메이저 버전업 v1.0 -> v2.0
 http POST localhost:8080/version?major=true
 ```
