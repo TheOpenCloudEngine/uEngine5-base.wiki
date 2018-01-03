@@ -608,3 +608,43 @@ http localhost:8080/instance/3451/variables
 </script>
 
 ```
+
+
+## /version
+- 버전 리스팅
+```
+http localhost:8080/version
+```
+
+- 버전업
+```
+http POST localhost:8080/version
+```
+메이저 버전업
+```
+http POST localhost:8080/version?major=true
+```
+
+- 프로덕션 설정
+```
+http POST localhost:8080/version/1.0/production
+```
+혹은 hateoas (hybind) 에 의해
+```
+//hybind
+version.makeProduction.$create()
+
+//jquery
+$.post(version._links.makeProduction.href)
+```
+
+- 프로덕션 버전 정보 얻기
+```
+http localhost:8080/version/production
+```
+
+- 프로덕션 버전의 프로세스 정의 얻기 (현재 xml 만 지원함)
+```
+http localhost:8080/definition/xml/process.json?production=true
+```
+
