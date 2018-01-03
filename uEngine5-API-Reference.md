@@ -616,7 +616,7 @@ http localhost:8080/instance/3451/variables
 http localhost:8080/version
 ```
 
-- 버전업
+- 버전업 (편집중이 버전의 snapshot 을 뜨는 일종의 tagging)
 ```
 http POST localhost:8080/version
 ```
