@@ -618,10 +618,9 @@ http localhost:8080/version
 
 - 버전업 (편집중이 버전의 snapshot 을 뜨는 일종의 tagging)
 ```
+# 마이너 버전업 v1.0 -> v1.1
 http POST localhost:8080/version
-```
-메이저 버전업
-```
+# 메이저 버전업 v1.0 -> v2.0
 http POST localhost:8080/version?major=true
 ```
 
