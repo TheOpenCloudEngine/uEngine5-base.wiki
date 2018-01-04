@@ -616,6 +616,34 @@ http localhost:8080/instance/3451/variables
 http localhost:8080/version
 ```
 
+결과
+```
+{
+    "_embedded": {
+        "versions": [
+            {
+                "_links": {
+                    "definitions": {
+                        "href": "http://localhost:8080/version/1.0/definition/"
+                    }, 
+                    "makeProduction": {
+                        "href": "http://localhost:8080/version/1.0/production"
+                    }, 
+                    "self": {
+                        "href": "http://localhost:8080/version/1.0"
+                    }
+                }, 
+                "version": {
+                    "date": null, 
+                    "description": null, 
+                    "major": 1, 
+                    "minor": 0, 
+                    "production": false
+                }
+            }, 
+
+```
+
 - 버전업 (편집중이 버전의 snapshot 을 뜨는 일종의 tagging)
 ```
 # 마이너 버전업 v1.0 -> v1.1
