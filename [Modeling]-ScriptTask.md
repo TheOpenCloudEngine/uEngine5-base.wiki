@@ -20,12 +20,12 @@ Script Task 는 Javascript 나 Java 언어를 직접 액티비티에 설정하�
 http POST localhost:8080/definition/raw/script.json < scriptTest.json
 ```
 
-# 실행 스크립트
+# 프로세스 실행
 ```
-http POST http POST http://localhost:8080/instance?defPath=script.xml
+http POST http://localhost:8080/instance?defPath=script.xml
 
 ```
 # 실행 확인
 ```
-http http://localhost:8080/instance/4/variables
+http http://localhost:8080/instance/{인스턴스ID}/variables
 ```
