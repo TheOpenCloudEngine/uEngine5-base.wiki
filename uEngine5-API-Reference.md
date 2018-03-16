@@ -22,6 +22,7 @@ http POST localhost:8080/definition/raw/folder/object2.json definition="Hello th
 - 정의의 인출: (raw 가 꼭 들어가야 한다)
 ```bash
 http GET localhost:8080/definition/raw/folder/object1.json
+http GET localhost:8080/definition/raw/folder/object1.json unwrap==true # definition wrapping 을 하지 않음
 ```
 
 - 파일의 리스팅 
