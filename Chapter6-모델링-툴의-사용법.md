@@ -126,7 +126,6 @@ Process Name을 subTest로 입력해준 뒤 우측 상단 저장을 클릭해준
 [New 프로세스 변수] 창에서 **<그림 6-15>** 과 같이 프로세스 변수를 등록한다.
 <br><br><br><br>
 ![6-15](https://user-images.githubusercontent.com/24219480/38352829-663fd8a6-38ef-11e8-98ce-3a10ea69265b.png)
-
 <br>**그림 6-15) 변수 등록**
 <br><br><br><br>
 **<그림 6-16>** 에서 처럼 [Process Variables] 창에
@@ -136,7 +135,6 @@ Process Name을 subTest로 입력해준 뒤 우측 상단 저장을 클릭해준
 해당 변수에서 마우스 왼쪽 더블클릭을 통해 확인 할 수 있다.
 <br><br><br><br>
 ![6-16](https://user-images.githubusercontent.com/24219480/38352891-9f240bc4-38ef-11e8-8075-8dc5d27dde6b.png)
-
 <br>**그림 6-16) 변수 등록 확인**
 <br><br><br><br>
 이렇게 등록한 프로세스 변수를 장애처리 액티비티의 속성으로 설정하기 위해
