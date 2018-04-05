@@ -119,3 +119,36 @@ Process Name을 subTest로 입력해준 뒤 우측 상단 저장을 클릭해준
 프로세스 디자이너를 실행시키고 변수를 등록한다. 그림 6-15와 같이 상단 중앙
 
 [AZ VARS] 버튼을 클릭하여 프로세스 변수 창을 띄운 뒤 [+ADD] 버튼을 클릭한다.
+<br><br><br><br>
+![6-14](https://user-images.githubusercontent.com/24219480/38352785-3f272e4a-38ef-11e8-9237-e49ff67f697b.png)
+<br>**그림 6-14) 프로세스를 개선하기 위해 ‘수정’버튼을 클릭**
+<br><br><br><br>
+[New 프로세스 변수] 창에서 **<그림 6-15>** 과 같이 프로세스 변수를 등록한다.
+<br><br><br><br>
+![6-15](https://user-images.githubusercontent.com/24219480/38352829-663fd8a6-38ef-11e8-98ce-3a10ea69265b.png)
+
+<br>**그림 6-15) 변수 등록**
+<br><br><br><br>
+**<그림 6-16>** 에서 처럼 [Process Variables] 창에
+
+하나의 프로세스 변수가 등록된 것을 확인할 수 있으며 내용을 보고 싶을 때는
+
+해당 변수에서 마우스 왼쪽 더블클릭을 통해 확인 할 수 있다.
+<br><br><br><br>
+![6-16](https://user-images.githubusercontent.com/24219480/38352891-9f240bc4-38ef-11e8-8075-8dc5d27dde6b.png)
+
+<br>**그림 6-16) 변수 등록 확인**
+<br><br><br><br>
+이렇게 등록한 프로세스 변수를 장애처리 액티비티의 속성으로 설정하기 위해
+
+장애입력 User task를 더클 클릭하여 **<그림 6-17>** 과 같이
+
+앞서 생성한 프로세스 변수인 “문제유형”변수를 매핑 추가해준다. 
+<br><br><br><br>
+![6-17](https://user-images.githubusercontent.com/24219480/38352926-c5800926-38ef-11e8-88fb-38bc7916e39c.png)
+![6-17](https://user-images.githubusercontent.com/24219480/38352929-c85f7aa0-38ef-11e8-85a1-56702b3da317.png)
+<br>**그림 6-17) Activity에 변수 추가**
+<br><br><br><br>
+변수가 추가되어 변경된 프로세스 정의를 적용하기 위해 다시 우측 상단 저장버튼을 눌러준다.
+
+다시 Designer list에서 장애입력프로세스를 선택하여 [실행]버튼을 누른다.
