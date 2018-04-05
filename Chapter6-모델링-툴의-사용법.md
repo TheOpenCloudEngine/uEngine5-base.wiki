@@ -38,5 +38,33 @@ Drag & Drop 하면 그림 6-5처럼 추가되는 모습을 볼 수 있다.
 **[그림 6-5]** 와 같이 선택한 Activity가 프로세스 디자이너의 중앙의 프로세스 플로우 챠트영역에 추가된다.
 <br><br><br><br>
 ![6-5](https://user-images.githubusercontent.com/24219480/38349138-9bdf01b2-38e0-11e8-94d8-23c8b01fe407.png)
-<br><br><br><br>
 **그림 6-5)일반사람업무 추가**
+<br><br><br><br>
+추가된 액티비티를 삭제할 때는 삭제하고자 하는 액티비티가 선택된 상태에서
+
+[Delete] 키를 누르거나 마우스 좌클릭하여 나오는 휴지통 버튼을 눌러 삭제 할 수 있다.
+
+선택된 액티비티에 속성을 설정하기 위해선 프로세스 플로우 차트에 추가된 User Task업무
+
+액티비티를 더블클릭하면 프로세스 디자이너의 오른쪽 영역에 업무에 관련된 속성을 설정 할 수 있다.
+
+User Task 액티비티 명을 장애입력이라고 적어준다.
+
+역할 설정을 위해 role을 하나 올려준다. 롤 명은 Initiator로 설정하고 어두운 화면을 클릭하면
+
+자동 저장된다. 그 후 만들었던 액티비티들을 모두 role 위로 올려주면 적용이 완료된다.
+<br><br><br><br>
+![6-6](https://user-images.githubusercontent.com/24219480/38350839-20d38cb0-38e8-11e8-8ea6-f8ef453727e9.png)
+![6-6](https://user-images.githubusercontent.com/24219480/38350857-314ec51e-38e8-11e8-9c35-142d84f3d3f6.png)
+**그림 6-6) 업무 속성**
+<br><br><br><br>
+
+## 2. 프로세스 실행시키기
+***
+Process Name을 subTest로 입력해준 뒤 우측 상단 저장을 클릭해준다.
+<br><br><br><br>
+![6-8](https://user-images.githubusercontent.com/24219480/38351040-e1ec9798-38e8-11e8-8854-5089a7af2033.png)
+![6-8](https://user-images.githubusercontent.com/24219480/38351052-ed09ad78-38e8-11e8-8467-7e23bac5beaf.png)
+**그림 6-8) 프로세스 정의 생성 확인**
+<br><br><br><br>
+
