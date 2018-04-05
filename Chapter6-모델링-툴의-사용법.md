@@ -26,6 +26,17 @@
 ![6-3](https://user-images.githubusercontent.com/24219480/38348885-677e4eba-38df-11e8-89c9-62936c113f7d.png)
 **그림 6-3) 프로세스 디자이너**
 <br><br><br><br>
+프로세스 디자이너의 왼쪽 영역에는 여러 종류의 Activity Type들로 구성되어 있고
 
+이 영역을 액티비티 타입 팔레트라고 한다. 이 타입들을 프로세스 플로우 차트 영역으로
 
-
+Drag & Drop 하면 그림 6-5처럼 추가되는 모습을 볼 수 있다.
+<br><br><br><br>
+![6-4](https://user-images.githubusercontent.com/24219480/38349098-6a8fc894-38e0-11e8-83f9-9b0dadde81d7.png)
+**그림 6-4) Activity Type**
+<br><br><br><br>
+**[그림 6-5]** 와 같이 선택한 Activity가 프로세스 디자이너의 중앙의 프로세스 플로우 챠트영역에 추가된다.
+<br><br><br><br>
+![6-5](https://user-images.githubusercontent.com/24219480/38349138-9bdf01b2-38e0-11e8-94d8-23c8b01fe407.png)
+<br><br><br><br>
+**그림 6-5)일반사람업무 추가**
