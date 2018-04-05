@@ -13,3 +13,5 @@
 
 ![6-2](https://user-images.githubusercontent.com/24219480/38348313-04afe08a-38dc-11e8-9382-3c851f22454a.png)
 **그림 6-2) 폴더 생성 확인**
+
+ㅇㅇㅇㅇ    ㅇㅇㅇㅇ    ㅇㅇㅇㅇ
