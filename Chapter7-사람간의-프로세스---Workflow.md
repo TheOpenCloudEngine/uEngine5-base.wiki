@@ -126,3 +126,41 @@ Gateway액티비티를 먼저 설치한 후 일반사람 업무 액티비티
 추가할 변수와 액티비티 별 변수 설정은 다음과 같다.
 
 * 변수정의
+
+|프로세스 변수 ID|프로세스 변수 명칭(화면출력용)|데이터 형식|
+|:---:|:---:|:---:|
+|contents|contents|Text|
+|approved|approved|Yes or No|
+
+* 액티비티 정의
+
+|액티비티|담당역할|Parameter|
+|:---:|:---:|:---:|
+|제안|Right person(테스터)|Contents|
+|심사|Trouble manager|Contents(→), approved|
+
+~~Suggestion 액티비티의 Right person은 누군지 정해지지 않은 상태이므로 정의시에 롤피커로 Right person을 특정인물에 direct-mapping해준다.~~
+
+* 반복흐름 액티비티 정의
+
+|조건 변수|조건|값|
+|:---:|:---:|:---:|
+|approved|==|No(Directvalue)|
+
+<br><br><br><br>
+![7-12](https://user-images.githubusercontent.com/24219480/38407926-59476660-39b6-11e8-8597-de22170219ec.png)
+<br>**그림 7-12) 반복 조건 설정**
+<br><br><br><br>
+이와 같이 설정한 후 저장하고 실행시켜 본다.
+
+제안 승인 부분에서 approved 변수를 no를 선택하였을 경우
+
+업무가 다시 반복됨을 확인할 수 있다.
+<br><br><br><br>
+![7-13](https://user-images.githubusercontent.com/24219480/38408244-b0598216-39b7-11e8-950e-6005d2075712.png)
+<br>**그림 7-13) Loop 화면**
+<br><br><br><br>
+
+## 3. 서브프로세스
+-----------------------------------
+#### 3.1 서브 프로세스의 정의(기능개선제안)
