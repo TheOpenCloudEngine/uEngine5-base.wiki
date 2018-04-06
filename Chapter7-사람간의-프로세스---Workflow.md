@@ -254,5 +254,5 @@ Gateway액티비티를 먼저 설치한 후 일반사람 업무 액티비티
 
 <br><br><br><br>
 ![7-16](https://user-images.githubusercontent.com/24219480/38412678-df603868-39c4-11e8-96c0-0f950abf1437.png)
-<br>
+<br>**그림 7-16) 서브프로세스 지정**
 <br><br><br><br>
